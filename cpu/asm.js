@@ -132,7 +132,7 @@ function assemble(source, { origin = 0x300000, readBinary = null } = {}) {
   const symbols = new Map()
   const labelLine = new Map()    // label -> first-definition line (duplicate detection)
   const records = []             // {type, ...}
-  const lines = source.split('\n')
+  const lines = source.split(/\r?\n/)   // CRLF checkouts (Windows autocrlf) assemble too
   const errors = []
   const err = (line, msg) => errors.push({ line, msg, src: (lines[line - 1] || '').trim() })
 
